@@ -104,7 +104,7 @@ doubt, write down your assumption and keep going.
 A candidate payment sequence $\vec{p} = [p_1, p_2, \dots, p_k]$ is bounded within a valid feasibility region:
 
 $$
-\Omega = \left\{ \vec{p} \in \mathbb{Z}^k \;\middle|\; \sum_{i=1}^k p_i = P_{\text{total}}, \quad p_1 \le p_2 \le \dots \le p_k, \quad p_i \ge F_i, \quad \|\vec{p}\|_{\text{token}} \le \text{max\_token}, \quad \|\vec{p}\|_{\text{levels}} \le \text{max\_seg} \right\}
+\Omega = \left\{ \vec{p} \in \mathbb{Z}^k \;\mid\; \sum_{i=1}^k p_i = P_{\text{total}}, \quad p_1 \le p_2 \le \dots \le p_k, \quad p_i \ge F_i, \quad \|\vec{p}\|_{\text{token}} \le \operatorname{max\_token}, \quad \|\vec{p}\|_{\text{levels}} \le \operatorname{max\_seg} \right\}
 $$
 
 #### B. Suffix Minimum Program Fee Front-Loading (Mathematical Proof)
@@ -132,7 +132,7 @@ $$
 The incremental fee collected on date $d$ is:
 
 $$
-\Delta F(d) = \max\left(0, \quad F_{\text{target}}(d) - F_{\text{collected\_so\_far}}\right)
+\Delta F(d) = \max\left(0, \quad F_{\text{target}}(d) - F_{\text{collected\_prev}}\right)
 $$
 
 This mathematical proof guarantees that fee front-loaded on date $d$ **never causes a negative balance on any future date $t \ge d$**.
@@ -160,13 +160,16 @@ $$
 #### D. Guardrail Validation Equations
 
 - **Lump Sum Guardrail**:
-  $$
-  \text{within\_guardrail}(L) = \begin{cases} \text{true} & \text{if } L \le \text{round\_half\_up}(0.65 \times P_{\text{total}}) \\ \text{false} & \text{otherwise} \end{cases}
-  $$
+
+$$
+\operatorname{within\_guardrail}(L) = \begin{cases} \text{true} & \text{if } L \le \operatorname{round\_half\_up}(0.65 \times P_{\text{total}}) \\ \text{false} & \text{otherwise} \end{cases}
+$$
+
 - **Monthly Increment Guardrail**:
-  $$
-  \text{within\_guardrail}(X) = \begin{cases} \text{true} & \text{if } X \le \max(10000, \, \text{round\_half\_up}(0.40 \times \text{draft\_amount})) \\ \text{false} & \text{otherwise} \end{cases}
-  $$
+
+$$
+\operatorname{within\_guardrail}(X) = \begin{cases} \text{true} & \text{if } X \le \max(10000, \, \operatorname{round\_half\_up}(0.40 \times \operatorname{draft\_amount})) \\ \text{false} & \text{otherwise} \end{cases}
+$$
 
 ---
 
@@ -176,9 +179,9 @@ To understand how the mathematical equations execute in practice, consider a con
 
 #### A. Inputs
 
-- **SDA Account**: Starts at $0.00 on 2025-12-31. Monthly draft of **$300.00** (30,000 cents) lands on the 1st of Jan, Feb, and Mar. Horizon = 2026-03-31.
-- **Offer**: Settlement total $P_{\text{total}} = \$500.00$ (50,000 cents) split over $k = 2$ months ($250.00 each). First payment date = 2026-01-31.
-- **Fees**: Flat bank fee $B = \$10.00$ (1,000 cents) on payment dates. Total program fee $F_{\text{total}} = \$100.00$ (10,000 cents).
+- **SDA Account**: Starts at \$0.00 on 2025-12-31. Monthly draft of **\$300.00** (30,000 cents) lands on the 1st of Jan, Feb, and Mar. Horizon = 2026-03-31.
+- **Offer**: Settlement total $P_{\text{total}} =$ \$500.00 (50,000 cents) split over $k = 2$ months (\$250.00 each). First payment date = 2026-01-31.
+- **Fees**: Flat bank fee $B =$ \$10.00 (1,000 cents) on payment dates. Total program fee $F_{\text{total}} =$ \$100.00 (10,000 cents).
 
 ---
 
