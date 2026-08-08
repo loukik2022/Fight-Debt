@@ -104,7 +104,7 @@ doubt, write down your assumption and keep going.
 A candidate payment sequence $\vec{p} = [p_1, p_2, \dots, p_k]$ is bounded within a valid feasibility region:
 
 $$
-\Omega = \left\{ \vec{p} \in \mathbb{Z}^k \;\mid\; \sum_{i=1}^k p_i = P_{\text{total}}, \quad p_1 \le p_2 \le \dots \le p_k, \quad p_i \ge F_i, \quad \|\vec{p}\|_{\text{token}} \le \text{max-token}, \quad \|\vec{p}\|_{\text{levels}} \le \text{max-seg} \right\}
+\Omega = left\{ \vec{p} \in \mathbb{Z}^k \;\mid\; \sum_{i=1}^k p_i = P_{\text{total}}, \quad p_1 \le p_2 \le \dots \le p_k, \quad p_i \ge F_i, \quad \|\vec{p}\|_{\text{token}} \le \text{max-token}, \quad \|\vec{p}\|_{\text{levels}} \le \text{max-seg} right\}
 $$
 
 #### B. Suffix Minimum Program Fee Front-Loading (Mathematical Proof)
